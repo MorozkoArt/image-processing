@@ -1,3 +1,6 @@
 builds/
 results/
 .vscode/
+*.test
+*.test.exe
+.idea/

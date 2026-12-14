@@ -1,0 +1,34 @@
+File: filters.test.exe
+Build ID: C:\VsCode\Go\image-processing\.bench-bin\filters.test.exe2026-12-14 13:43:00.5020974 +0300 MSK
+Type: cpu
+Time: 2026-12-14 13:43:38 MSK
+Duration: 5.73s, Total samples = 29.52s (515.60%)
+Showing nodes accounting for 26.50s, 89.77% of 29.52s total
+Dropped 184 nodes (cum <= 0.15s)
+Showing top 25 nodes out of 66
+      flat  flat%   sum%        cum   cum%
+     7.92s 26.83% 26.83%     18.03s 61.08%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.getValuesForPixel
+     4.10s 13.89% 40.72%      4.10s 13.89%  image/color.RGBA.RGBA (inline)
+     2.88s  9.76% 50.47%      5.21s 17.65%  github.com/DavidEsdrs/image-processing/quad.(*Quad).GetPixel
+     2.32s  7.86% 58.33%      2.32s  7.86%  github.com/DavidEsdrs/image-processing/quad.(*Quad).GetSlice (inline)
+     1.54s  5.22% 63.55%      1.54s  5.22%  runtime.osyield.func1
+     1.01s  3.42% 66.97%      1.01s  3.42%  runtime.semasleep
+        1s  3.39% 70.36%         1s  3.39%  github.com/DavidEsdrs/image-processing/utils.(*Kernel).GetValue (inline)
+     0.85s  2.88% 73.24%      2.67s  9.04%  runtime.newproc1
+     0.68s  2.30% 75.54%      0.68s  2.30%  runtime.(*gcControllerState).addScannableStack (inline)
+     0.60s  2.03% 77.57%      0.67s  2.27%  runtime.casgstatus
+     0.58s  1.96% 79.54%      0.58s  1.96%  runtime.(*gList).pop (inline)
+     0.54s  1.83% 81.37%      0.54s  1.83%  sync/atomic.(*Uint64).Add (inline)
+     0.28s  0.95% 82.32%      3.42s 11.59%  runtime.schedule
+     0.26s  0.88% 83.20%      0.26s  0.88%  github.com/DavidEsdrs/image-processing/quad.(*Quad).SetPixel (inline)
+     0.26s  0.88% 84.08%      0.80s  2.71%  runtime.gfget
+     0.21s  0.71% 84.79%      0.21s  0.71%  runtime.runqget (inline)
+     0.20s  0.68% 85.47%      0.20s  0.68%  runtime.(*gQueue).pop (inline)
+     0.20s  0.68% 86.14%      0.20s  0.68%  runtime.gostartcall (inline)
+     0.17s  0.58% 86.72%      2.42s  8.20%  runtime.findRunnable
+     0.17s  0.58% 87.30%      0.17s  0.58%  runtime.procyieldAsm
+     0.17s  0.58% 87.87%      0.17s  0.58%  runtime.semawakeup
+     0.16s  0.54% 88.41%      0.16s  0.54%  runtime.(*guintptr).cas (inline)
+     0.15s  0.51% 88.92%      0.45s  1.52%  runtime.runqput
+     0.14s  0.47% 89.40%      2.41s  8.16%  runtime.lock2
+     0.11s  0.37% 89.77%     18.70s 63.35%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.Execute.func1

@@ -1,0 +1,23 @@
+File: filters.test.exe
+Build ID: C:\VsCode\Go\image-processing\.bench-bin\filters.test.exe2026-12-14 13:44:25.4835877 +0300 MSK
+Type: alloc_space
+Time: 2026-12-14 13:45:02 MSK
+Showing nodes accounting for 154155.19kB, 99.03% of 155668.56kB total
+Dropped 133 nodes (cum <= 778.34kB)
+Showing top 15 nodes out of 19
+      flat  flat%   sum%        cum   cum%
+  104384kB 67.06% 67.06%   104384kB 67.06%  github.com/DavidEsdrs/image-processing/quad.NewQuad (inline)
+48615.15kB 31.23% 98.29% 48615.15kB 31.23%  github.com/DavidEsdrs/image-processing/quad.(*Quad).GetRow
+    1152kB  0.74% 99.03%     1152kB  0.74%  runtime/pprof.StartCPUProfile
+    4.05kB 0.0026% 99.03% 132527.22kB 85.13%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.Execute
+         0     0% 99.03% 132519.15kB 85.13%  github.com/DavidEsdrs/image-processing/filters.padImage
+         0     0% 99.03% 90567.15kB 58.18%  github.com/DavidEsdrs/image-processing/filters.padImage.func2 (inline)
+         0     0% 99.03% 20523.10kB 13.18%  github.com/DavidEsdrs/image-processing/filters.randomQuad
+         0     0% 99.03% 153055.40kB 98.32%  github.com/DavidEsdrs/image-processing/filters.runBlurCases.func1
+         0     0% 99.03%  1177.67kB  0.76%  main.main
+         0     0% 99.03%  1177.67kB  0.76%  runtime.main
+         0     0% 99.03%   848.49kB  0.55%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0% 99.03%  1196.47kB  0.77%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.03%  1334.80kB  0.86%  runtime/pprof.profileWriter
+         0     0% 99.03% 109827.16kB 70.55%  testing.(*B).launch
+         0     0% 99.03% 43255.50kB 27.79%  testing.(*B).run1.func1

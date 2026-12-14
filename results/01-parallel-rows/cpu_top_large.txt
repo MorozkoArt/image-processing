@@ -1,0 +1,33 @@
+File: filters.test.exe
+Build ID: C:\VsCode\Go\image-processing\.bench-bin\filters.test.exe2026-12-14 13:45:03.6740647 +0300 MSK
+Type: cpu
+Time: 2026-12-14 13:45:19 MSK
+Duration: 2.77s, Total samples = 18.44s (666.14%)
+Showing nodes accounting for 17.96s, 97.40% of 18.44s total
+Dropped 63 nodes (cum <= 0.09s)
+      flat  flat%   sum%        cum   cum%
+     8.11s 43.98% 43.98%     17.42s 94.47%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.getValuesForPixel
+     3.50s 18.98% 62.96%      3.50s 18.98%  image/color.RGBA.RGBA (inline)
+     2.43s 13.18% 76.14%      4.84s 26.25%  github.com/DavidEsdrs/image-processing/quad.(*Quad).GetPixel
+     2.27s 12.31% 88.45%      2.28s 12.36%  github.com/DavidEsdrs/image-processing/quad.(*Quad).GetSlice (inline)
+     0.94s  5.10% 93.55%      0.95s  5.15%  github.com/DavidEsdrs/image-processing/utils.(*Kernel).GetValue (inline)
+     0.23s  1.25% 94.79%      0.25s  1.36%  github.com/DavidEsdrs/image-processing/quad.(*Quad).SetPixel (inline)
+     0.16s  0.87% 95.66%      0.16s  0.87%  runtime.asyncPreempt
+     0.09s  0.49% 96.15%      0.25s  1.36%  runtime.findRunnable
+     0.06s  0.33% 96.48%     17.64s 95.66%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.Execute.func1
+     0.05s  0.27% 96.75%      0.18s  0.98%  github.com/DavidEsdrs/image-processing/filters.randomQuad
+     0.05s  0.27% 97.02%      0.10s  0.54%  github.com/DavidEsdrs/image-processing/quad.(*Quad).GetRow
+     0.03s  0.16% 97.18%      0.11s   0.6%  math/rand.(*Rand).Int31n
+     0.02s  0.11% 97.29%      0.13s   0.7%  math/rand.(*Rand).Intn
+     0.01s 0.054% 97.34%      0.45s  2.44%  runtime.goschedImpl
+     0.01s 0.054% 97.40%      0.33s  1.79%  runtime.morestack
+         0     0% 97.40%      0.22s  1.19%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.Execute
+         0     0% 97.40%      0.22s  1.19%  github.com/DavidEsdrs/image-processing/filters.padImage
+         0     0% 97.40%      0.16s  0.87%  github.com/DavidEsdrs/image-processing/filters.padImage.func2 (inline)
+         0     0% 97.40%     17.64s 95.66%  github.com/DavidEsdrs/image-processing/filters.parallelRows.func1
+         0     0% 97.40%      0.40s  2.17%  github.com/DavidEsdrs/image-processing/filters.runBlurCases.func1
+         0     0% 97.40%      0.45s  2.44%  runtime.gopreempt_m (inline)
+         0     0% 97.40%      0.41s  2.22%  runtime.newstack
+         0     0% 97.40%      0.31s  1.68%  runtime.schedule
+         0     0% 97.40%      0.40s  2.17%  testing.(*B).run1.func1
+         0     0% 97.40%      0.40s  2.17%  testing.(*B).runN

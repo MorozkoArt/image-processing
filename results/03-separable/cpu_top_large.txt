@@ -1,0 +1,33 @@
+File: filters.test.exe
+Build ID: C:\VsCode\Go\image-processing\.bench-bin\filters.test.exe2026-12-14 13:47:55.1981041 +0300 MSK
+Type: cpu
+Time: 2026-12-14 13:48:03 MSK
+Duration: 310.79ms, Total samples = 980ms (315.32%)
+Showing nodes accounting for 980ms, 100% of 980ms total
+Showing top 25 nodes out of 39
+      flat  flat%   sum%        cum   cum%
+     430ms 43.88% 43.88%      460ms 46.94%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.Execute.func1
+     280ms 28.57% 72.45%      300ms 30.61%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.Execute.func2
+      50ms  5.10% 77.55%      100ms 10.20%  math/rand.(*rngSource).Int63
+      50ms  5.10% 82.65%       50ms  5.10%  math/rand.(*rngSource).Uint64 (inline)
+      50ms  5.10% 87.76%       50ms  5.10%  runtime.asyncPreempt
+      40ms  4.08% 91.84%      160ms 16.33%  math/rand.(*Rand).Intn
+      30ms  3.06% 94.90%       30ms  3.06%  runtime.cgocall
+      10ms  1.02% 95.92%      180ms 18.37%  github.com/DavidEsdrs/image-processing/filters.randomQuad
+      10ms  1.02% 96.94%      110ms 11.22%  math/rand.(*Rand).Int31 (inline)
+      10ms  1.02% 97.96%      120ms 12.24%  math/rand.(*Rand).Int31n
+      10ms  1.02% 98.98%       10ms  1.02%  math/rand.New (inline)
+      10ms  1.02%   100%       10ms  1.02%  runtime.(*scavengerState).park
+         0     0%   100%      760ms 77.55%  github.com/DavidEsdrs/image-processing/filters.parallelRows.func1
+         0     0%   100%      180ms 18.37%  github.com/DavidEsdrs/image-processing/filters.runBlurCases.func1
+         0     0%   100%       30ms  3.06%  internal/syscall/windows/registry.Key.GetMUIStringValue
+         0     0%   100%       30ms  3.06%  internal/syscall/windows/registry.regLoadMUIString
+         0     0%   100%      100ms 10.20%  math/rand.(*Rand).Int63 (inline)
+         0     0%   100%       10ms  1.02%  runtime.bgscavenge
+         0     0%   100%       30ms  3.06%  runtime/pprof.(*profileBuilder).readMapping
+         0     0%   100%       30ms  3.06%  runtime/pprof.newProfileBuilder
+         0     0%   100%       30ms  3.06%  runtime/pprof.peBuildID
+         0     0%   100%       30ms  3.06%  runtime/pprof.profileWriter
+         0     0%   100%       30ms  3.06%  sync.(*Once).Do (inline)
+         0     0%   100%       30ms  3.06%  sync.(*Once).doSlow
+         0     0%   100%       30ms  3.06%  syscall.SyscallN

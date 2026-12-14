@@ -1,0 +1,23 @@
+File: filters.test.exe
+Build ID: C:\VsCode\Go\image-processing\.bench-bin\filters.test.exe2026-12-14 13:46:24.1823994 +0300 MSK
+Type: alloc_space
+Time: 2026-12-14 13:46:58 MSK
+Showing nodes accounting for 61.58MB, 98.30% of 62.65MB total
+Dropped 137 nodes (cum <= 0.31MB)
+Showing top 15 nodes out of 19
+      flat  flat%   sum%        cum   cum%
+   40.20MB 64.16% 64.16%    40.21MB 64.17%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.Execute
+      20MB 31.92% 96.08%       20MB 31.92%  github.com/DavidEsdrs/image-processing/quad.NewQuad (inline)
+    1.13MB  1.80% 97.88%     1.13MB  1.80%  runtime/pprof.StartCPUProfile
+    0.26MB  0.41% 98.30%     0.46MB  0.74%  compress/flate.NewWriter (inline)
+         0     0% 98.30%     0.47MB  0.75%  compress/gzip.(*Writer).Write
+         0     0% 98.30%    20.05MB 32.00%  github.com/DavidEsdrs/image-processing/filters.randomQuad
+         0     0% 98.30%    60.26MB 96.18%  github.com/DavidEsdrs/image-processing/filters.runBlurCases.func1
+         0     0% 98.30%     1.15MB  1.84%  main.main
+         0     0% 98.30%     1.15MB  1.84%  runtime.main
+         0     0% 98.30%     1.01MB  1.61%  runtime/pprof.(*profileBuilder).build
+         0     0% 98.30%     0.47MB  0.75%  runtime/pprof.(*profileBuilder).flush
+         0     0% 98.30%     0.47MB  0.75%  runtime/pprof.(*profileBuilder).pbSample
+         0     0% 98.30%     1.12MB  1.79%  runtime/pprof.profileWriter
+         0     0% 98.30%    40.19MB 64.15%  testing.(*B).launch
+         0     0% 98.30%    20.10MB 32.09%  testing.(*B).run1.func1

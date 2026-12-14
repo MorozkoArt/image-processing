@@ -1,0 +1,11 @@
+goos: windows
+goarch: amd64
+pkg: github.com/DavidEsdrs/image-processing/filters
+cpu: 11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz
+BenchmarkBlurLarge/n=2048/k=5-8         	       1	1503467300 ns/op	  11.16 MB/s	189532280 B/op	 4200629 allocs/op
+BenchmarkBlurLarge/n=2048/k=5-8         	       1	1541313500 ns/op	  10.89 MB/s	187327952 B/op	 4196361 allocs/op
+BenchmarkBlurLarge/n=2048/k=5-8         	       1	1527227000 ns/op	  10.99 MB/s	187327904 B/op	 4196358 allocs/op
+BenchmarkBlurLarge/n=2048/k=15-8        	       1	2591791200 ns/op	   6.47 MB/s	189702288 B/op	 4200302 allocs/op
+BenchmarkBlurLarge/n=2048/k=15-8        	       1	2616598900 ns/op	   6.41 MB/s	187655696 B/op	 4196359 allocs/op
+BenchmarkBlurLarge/n=2048/k=15-8        	       1	2592403700 ns/op	   6.47 MB/s	187655696 B/op	 4196359 allocs/op
+PASS

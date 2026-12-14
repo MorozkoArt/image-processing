@@ -1,0 +1,25 @@
+goos: windows
+goarch: amd64
+pkg: github.com/DavidEsdrs/image-processing/filters
+cpu: 11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz
+BenchmarkBlur/n=512/k=5-8         	      12	  91834758 ns/op	  11.42 MB/s	11775711 B/op	  262779 allocs/op
+BenchmarkBlur/n=512/k=5-8         	      13	  96373415 ns/op	  10.88 MB/s	11717084 B/op	  262662 allocs/op
+BenchmarkBlur/n=512/k=5-8         	      12	  96794133 ns/op	  10.83 MB/s	11717089 B/op	  262662 allocs/op
+BenchmarkBlur/n=512/k=5-8         	      12	  92977358 ns/op	  11.28 MB/s	11717061 B/op	  262662 allocs/op
+BenchmarkBlur/n=512/k=5-8         	      12	  91048483 ns/op	  11.52 MB/s	11717024 B/op	  262662 allocs/op
+BenchmarkBlur/n=512/k=15-8        	       7	 167803357 ns/op	   6.25 MB/s	11852393 B/op	  262773 allocs/op
+BenchmarkBlur/n=512/k=15-8        	       6	 189425300 ns/op	   5.54 MB/s	11803922 B/op	  262672 allocs/op
+BenchmarkBlur/n=512/k=15-8        	       7	 173881457 ns/op	   6.03 MB/s	11798992 B/op	  262662 allocs/op
+BenchmarkBlur/n=512/k=15-8        	       6	 183379200 ns/op	   5.72 MB/s	11836520 B/op	  262740 allocs/op
+BenchmarkBlur/n=512/k=15-8        	       7	 162097257 ns/op	   6.47 MB/s	11798960 B/op	  262662 allocs/op
+BenchmarkBlur/n=1024/k=5-8        	       3	 366968500 ns/op	  11.43 MB/s	47010757 B/op	 1049606 allocs/op
+BenchmarkBlur/n=1024/k=5-8        	       3	 377602200 ns/op	  11.11 MB/s	47010794 B/op	 1049606 allocs/op
+BenchmarkBlur/n=1024/k=5-8        	       3	 371709200 ns/op	  11.28 MB/s	47010720 B/op	 1049606 allocs/op
+BenchmarkBlur/n=1024/k=5-8        	       3	 374065767 ns/op	  11.21 MB/s	47010832 B/op	 1049607 allocs/op
+BenchmarkBlur/n=1024/k=5-8        	       3	 381723333 ns/op	  10.99 MB/s	47010869 B/op	 1049607 allocs/op
+BenchmarkBlur/n=1024/k=15-8       	       2	 643726750 ns/op	   6.52 MB/s	47174616 B/op	 1049606 allocs/op
+BenchmarkBlur/n=1024/k=15-8       	       2	 650821700 ns/op	   6.44 MB/s	47174616 B/op	 1049606 allocs/op
+BenchmarkBlur/n=1024/k=15-8       	       2	 676232250 ns/op	   6.20 MB/s	47179840 B/op	 1049617 allocs/op
+BenchmarkBlur/n=1024/k=15-8       	       2	 680079400 ns/op	   6.17 MB/s	47174560 B/op	 1049606 allocs/op
+BenchmarkBlur/n=1024/k=15-8       	       2	 721327600 ns/op	   5.81 MB/s	47174616 B/op	 1049606 allocs/op
+PASS

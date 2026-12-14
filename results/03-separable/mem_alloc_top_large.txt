@@ -1,0 +1,21 @@
+File: filters.test.exe
+Build ID: C:\VsCode\Go\image-processing\.bench-bin\filters.test.exe2026-12-14 13:47:55.1981041 +0300 MSK
+Type: alloc_space
+Time: 2026-12-14 13:48:04 MSK
+Showing nodes accounting for 201.20MB, 99.45% of 202.30MB total
+Dropped 117 nodes (cum <= 1.01MB)
+      flat  flat%   sum%        cum   cum%
+  160.06MB 79.12% 79.12%   160.06MB 79.12%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.Execute
+      32MB 15.82% 94.94%       32MB 15.82%  github.com/DavidEsdrs/image-processing/quad.NewQuad (inline)
+       8MB  3.96% 98.90%        8MB  3.96%  github.com/DavidEsdrs/image-processing/filters.BlurFilter.Execute.func2
+    1.13MB  0.56% 99.45%     1.13MB  0.56%  runtime/pprof.StartCPUProfile
+         0     0% 99.45%        8MB  3.96%  github.com/DavidEsdrs/image-processing/filters.parallelRows.func1
+         0     0% 99.45%    32.01MB 15.82%  github.com/DavidEsdrs/image-processing/filters.randomQuad
+         0     0% 99.45%   192.07MB 94.95%  github.com/DavidEsdrs/image-processing/filters.runBlurCases.func1
+         0     0% 99.45%     1.15MB  0.57%  main.main
+         0     0% 99.45%     1.15MB  0.57%  runtime.main
+         0     0% 99.45%   192.10MB 94.96%  testing.(*B).run1.func1
+         0     0% 99.45%   192.11MB 94.96%  testing.(*B).runN
+         0     0% 99.45%     1.15MB  0.57%  testing.(*M).Run
+         0     0% 99.45%     1.13MB  0.56%  testing.(*M).before
+         0     0% 99.45%     1.13MB  0.56%  testing/internal/testdeps.TestDeps.StartCPUProfile
