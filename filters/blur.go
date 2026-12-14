@@ -1,8 +1,6 @@
 package filters
 
 import (
-	"image/color"
-
 	"github.com/DavidEsdrs/image-processing/logger"
 	"github.com/DavidEsdrs/image-processing/quad"
 	"github.com/DavidEsdrs/image-processing/utils"
@@ -27,21 +25,60 @@ func NewBlurFilter(l logger.Logger, sigma float64, kernelSize int) (BlurFilter, 
 func (bf BlurFilter) Execute(img *quad.Quad) error {
 	height := img.Rows
 	width := img.Cols
+	if width == 0 || height == 0 {
+		return nil
+	}
 
-	paddingSize := bf.kernelSize / 2
-	copy := padImage(img, paddingSize)
+	p := bf.kernelSize / 2
+	K := bf.kernel.Size
+	kdata := bf.kernel.Data
+
+	dst := img.GetUnderlyingSlice()
+	src := make([]uint8, len(dst))
+	copy(src, dst)
+
+	colMap := make([]int, width)
+	for x := range colMap {
+		colMap[x] = padSource(x, p, width)
+	}
+	rowMap := make([]int, height)
+	for y := range rowMap {
+		rowMap[y] = padSource(y, p, height)
+	}
 
 	parallelRows(height, func(y0, y1 int) {
 		for y := y0; y < y1; y++ {
+			sy := fixed(y - p)
+			ey := y + p
+			if ey > height-1 {
+				ey = height - 1
+			}
 			for x := 0; x < width; x++ {
-				r, g, b, a := bf.getValuesForPixel(img, copy, x, y)
+				sx := fixed(x - p)
+				ex := x + p
+				if ex > width-1 {
+					ex = width - 1
+				}
 
-				img.SetPixel(x, y, color.RGBA{
-					R: uint8(r >> 8),
-					G: uint8(g >> 8),
-					B: uint8(b >> 8),
-					A: uint8(a >> 8),
-				})
+				var rn, gn, bn, an uint32
+				for yy := sy; yy <= ey; yy++ {
+					krow := kdata[(yy-sy)*K : (yy-sy)*K+K]
+					srow := src[rowMap[yy]*width*4:]
+					for xx := sx; xx <= ex; xx++ {
+						w := krow[xx-sx]
+						px := srow[colMap[xx]*4 : colMap[xx]*4+4 : colMap[xx]*4+4]
+						rn += uint32(float64(uint32(px[0])*257) * w)
+						gn += uint32(float64(uint32(px[1])*257) * w)
+						bn += uint32(float64(uint32(px[2])*257) * w)
+						an += uint32(float64(uint32(px[3])*257) * w)
+					}
+				}
+
+				o := (y*width + x) * 4
+				dst[o] = uint8(rn >> 8)
+				dst[o+1] = uint8(gn >> 8)
+				dst[o+2] = uint8(bn >> 8)
+				dst[o+3] = uint8(an >> 8)
 			}
 		}
 	})
@@ -49,96 +86,15 @@ func (bf BlurFilter) Execute(img *quad.Quad) error {
 	return nil
 }
 
-func padImage(img *quad.Quad, paddingSize int) *quad.Quad {
-	width := img.Cols
-	targetWidth := img.Cols + paddingSize*2
-
-	height := img.Rows
-	targetHeight := img.Rows + paddingSize*2
-
-	output := quad.NewQuad(targetWidth, targetHeight)
-
-	padHorizontal := func() {
-		for y := 0; y < height; y++ {
-			firstPixel := img.GetPixel(0, y)
-			lastPixel := img.GetPixel(width-1, y)
-
-			for x := 0; x < targetWidth; x++ {
-				if x > paddingSize && x < targetWidth-paddingSize {
-					output.SetPixel(x, y, img.GetPixel(x-paddingSize, y))
-				} else if x < paddingSize {
-					output.SetPixel(x, y, firstPixel)
-				} else {
-					output.SetPixel(x, y, lastPixel)
-				}
-			}
-		}
+func padSource(i, p, n int) int {
+	switch {
+	case i < p:
+		return 0
+	case i == p:
+		return n - 1
+	default:
+		return i - p
 	}
-
-	padHorizontal()
-
-	padVertical := func() *quad.Quad {
-		newOutput := quad.NewQuad(targetWidth, targetHeight)
-
-		firstLine := output.GetRow(0)
-		lastLine := output.GetRow(height - 1)
-
-		for y := 0; y < targetHeight; y++ {
-			if y > paddingSize && y < targetHeight-paddingSize {
-				newOutput.SetRow(y, output.GetRow(y-paddingSize))
-			} else if y < paddingSize {
-				newOutput.SetRow(y, firstLine)
-			} else {
-				newOutput.SetRow(y, lastLine)
-			}
-		}
-
-		return newOutput
-	}
-
-	return padVertical()
-}
-
-func (bf BlurFilter) getValuesForPixel(
-	tensor *quad.Quad,
-	copy *quad.Quad,
-	startX,
-	startY int,
-) (r, g, b, a uint32) {
-	height := tensor.Rows
-	width := tensor.Cols
-
-	var (
-		rnew uint32
-		gnew uint32
-		bnew uint32
-		anew uint32
-	)
-
-	sy := fixed(startY - (bf.kernelSize / 2))
-	sx := fixed(startX - (bf.kernelSize / 2))
-
-	endY := fixed(startY + (bf.kernelSize / 2))
-	endX := fixed(startX + (bf.kernelSize / 2))
-
-	for y := sy; y <= endY && y < height; y++ {
-		for x := sx; x <= endX && x < width; x++ {
-			w := bf.kernel.GetValue(x-sx, y-sy)
-			r, g, b, a := copy.GetPixel(x, y).RGBA()
-
-			convertedR := float64(r) * w
-			convertedG := float64(g) * w
-			convertedB := float64(b) * w
-			convertedA := float64(a) * w
-
-			rnew += uint32(convertedR)
-			gnew += uint32(convertedG)
-			bnew += uint32(convertedB)
-			anew += uint32(convertedA)
-		}
-	}
-
-	return rnew, gnew, bnew, anew
 }
 
 func fixed(x int) int {
