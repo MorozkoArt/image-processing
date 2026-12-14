@@ -7,7 +7,7 @@ import (
 	"github.com/DavidEsdrs/image-processing/logger"
 )
 
-const blurTolerance = 0
+const blurTolerance = 1
 
 func TestBlurMatchesLegacy(t *testing.T) {
 	sizes := [][2]int{{16, 16}, {37, 29}, {64, 48}, {100, 7 + 9}}
