@@ -2,7 +2,6 @@ package filters
 
 import (
 	"image/color"
-	"sync"
 
 	"github.com/DavidEsdrs/image-processing/logger"
 	"github.com/DavidEsdrs/image-processing/quad"
@@ -32,28 +31,20 @@ func (bf BlurFilter) Execute(img *quad.Quad) error {
 	paddingSize := bf.kernelSize / 2
 	copy := padImage(img, paddingSize)
 
-	var wg sync.WaitGroup
+	parallelRows(height, func(y0, y1 int) {
+		for y := y0; y < y1; y++ {
+			for x := 0; x < width; x++ {
+				r, g, b, a := bf.getValuesForPixel(img, copy, x, y)
 
-	process := func(x, y int) {
-		defer wg.Done()
-		r, g, b, a := bf.getValuesForPixel(img, copy, x, y)
-
-		img.SetPixel(x, y, color.RGBA{
-			R: uint8(r >> 8),
-			G: uint8(g >> 8),
-			B: uint8(b >> 8),
-			A: uint8(a >> 8),
-		})
-	}
-
-	for y := paddingSize; y < height+paddingSize; y++ {
-		for x := paddingSize; x < width+paddingSize; x++ {
-			wg.Add(1)
-			go process(x-paddingSize, y-paddingSize)
+				img.SetPixel(x, y, color.RGBA{
+					R: uint8(r >> 8),
+					G: uint8(g >> 8),
+					B: uint8(b >> 8),
+					A: uint8(a >> 8),
+				})
+			}
 		}
-	}
-
-	wg.Wait()
+	})
 
 	return nil
 }
